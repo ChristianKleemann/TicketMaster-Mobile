@@ -37,7 +37,7 @@ import java.util.Locale;
 public class ProfileFragment extends Fragment {
 
     private TextView tvWhatsapp, tvNombre, tvCurp, tvEdad, tvSexo, tvEstado, tvFechaRegistro, tvSinCompras;
-    private Button btnVincularWhatsapp, btnProbarWhatsapp, btnLogout;
+    private Button btnVincularWhatsapp, btnProbarWhatsapp, btnLogout, btnVerificarPagos;
     private RecyclerView rvHistorialOrdenes;
     private String chatIdWhatsapp;
 
@@ -62,6 +62,7 @@ public class ProfileFragment extends Fragment {
         btnVincularWhatsapp = view.findViewById(R.id.btnVincularWhatsapp);
         btnProbarWhatsapp = view.findViewById(R.id.btnProbarWhatsapp);
         btnLogout = view.findViewById(R.id.btnLogout);
+        btnVerificarPagos = view.findViewById(R.id.btnVerificarPagos);
         rvHistorialOrdenes = view.findViewById(R.id.rvHistorialOrdenes);
 
         if (getContext() == null) return view;
@@ -83,6 +84,9 @@ public class ProfileFragment extends Fragment {
                 requireContext(), sessionManager.getIdUsuarioActivo(), chatIdWhatsapp,
                 this::cargarDatosPersonales));
         btnProbarWhatsapp.setOnClickListener(v -> probarConexionWhatsapp());
+
+        btnVerificarPagos.setOnClickListener(v -> startActivity(
+                new Intent(requireContext(), VerificacionCadenaActivity.class)));
 
         btnLogout.setOnClickListener(v -> cerrarSesion());
 

@@ -2,7 +2,7 @@
   "formatVersion": 1,
   "database": {
     "version": 4,
-    "identityHash": "086fad5e6210b952f8863e174a9c09e1",
+    "identityHash": "9c87eb1002a1158da3006dd48920f71d",
     "entities": [
       {
         "tableName": "Usuario",
@@ -71,8 +71,7 @@
           {
             "fieldPath": "whatsappChatId",
             "columnName": "WhatsappChatId",
-            "affinity": "TEXT",
-            "notNull": false
+            "affinity": "TEXT"
           }
         ],
         "primaryKey": {
@@ -91,8 +90,7 @@
             "orders": [],
             "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_Usuario_CURP` ON `${TABLE_NAME}` (`CURP`)"
           }
-        ],
-        "foreignKeys": []
+        ]
       },
       {
         "tableName": "Establecimiento",
@@ -170,9 +168,7 @@
           "columnNames": [
             "ID_Establecimiento"
           ]
-        },
-        "indices": [],
-        "foreignKeys": []
+        }
       },
       {
         "tableName": "Seccion_Zona",
@@ -271,14 +267,12 @@
           {
             "fieldPath": "fila",
             "columnName": "Fila",
-            "affinity": "TEXT",
-            "notNull": false
+            "affinity": "TEXT"
           },
           {
             "fieldPath": "numero",
             "columnName": "Numero",
-            "affinity": "TEXT",
-            "notNull": false
+            "affinity": "TEXT"
           },
           {
             "fieldPath": "codigoAsiento",
@@ -481,8 +475,7 @@
           {
             "fieldPath": "idAsiento",
             "columnName": "ID_Asiento",
-            "affinity": "INTEGER",
-            "notNull": false
+            "affinity": "INTEGER"
           },
           {
             "fieldPath": "idSeccionZona",
@@ -626,13 +619,11 @@
           "columnNames": [
             "ID_MetodoPago"
           ]
-        },
-        "indices": [],
-        "foreignKeys": []
+        }
       },
       {
         "tableName": "Pago",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`ID_Pago` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `ID_Orden` INTEGER NOT NULL, `ID_MetodoPago` INTEGER NOT NULL, `Monto` REAL NOT NULL, `FechaPago` TEXT NOT NULL, `EstadoPago` TEXT NOT NULL, `ReferenciaExterna` TEXT, `UltimosCuatroDigitos` TEXT, `NombreTitular` TEXT, `CuentaPaypal` TEXT, FOREIGN KEY(`ID_Orden`) REFERENCES `Orden`(`ID_Orden`) ON UPDATE NO ACTION ON DELETE CASCADE , FOREIGN KEY(`ID_MetodoPago`) REFERENCES `MetodoPago`(`ID_MetodoPago`) ON UPDATE NO ACTION ON DELETE NO ACTION )",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`ID_Pago` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `ID_Orden` INTEGER NOT NULL, `ID_MetodoPago` INTEGER NOT NULL, `Monto` REAL NOT NULL, `FechaPago` TEXT NOT NULL, `EstadoPago` TEXT NOT NULL, `ReferenciaExterna` TEXT, `UltimosCuatroDigitos` TEXT, `NombreTitular` TEXT, `CuentaPaypal` TEXT, `PrevHash` TEXT, `HashActual` TEXT, FOREIGN KEY(`ID_Orden`) REFERENCES `Orden`(`ID_Orden`) ON UPDATE NO ACTION ON DELETE CASCADE , FOREIGN KEY(`ID_MetodoPago`) REFERENCES `MetodoPago`(`ID_MetodoPago`) ON UPDATE NO ACTION ON DELETE NO ACTION )",
         "fields": [
           {
             "fieldPath": "idPago",
@@ -673,26 +664,32 @@
           {
             "fieldPath": "referenciaExterna",
             "columnName": "ReferenciaExterna",
-            "affinity": "TEXT",
-            "notNull": false
+            "affinity": "TEXT"
           },
           {
             "fieldPath": "ultimosCuatroDigitos",
             "columnName": "UltimosCuatroDigitos",
-            "affinity": "TEXT",
-            "notNull": false
+            "affinity": "TEXT"
           },
           {
             "fieldPath": "nombreTitular",
             "columnName": "NombreTitular",
-            "affinity": "TEXT",
-            "notNull": false
+            "affinity": "TEXT"
           },
           {
             "fieldPath": "cuentaPaypal",
             "columnName": "CuentaPaypal",
-            "affinity": "TEXT",
-            "notNull": false
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "prevHash",
+            "columnName": "PrevHash",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "hashActual",
+            "columnName": "HashActual",
+            "affinity": "TEXT"
           }
         ],
         "primaryKey": {
@@ -859,14 +856,12 @@
           {
             "fieldPath": "ultimoError",
             "columnName": "UltimoError",
-            "affinity": "TEXT",
-            "notNull": false
+            "affinity": "TEXT"
           },
           {
             "fieldPath": "mensajeIdWaha",
             "columnName": "MensajeIdWaha",
-            "affinity": "TEXT",
-            "notNull": false
+            "affinity": "TEXT"
           },
           {
             "fieldPath": "creadoEn",
@@ -877,8 +872,7 @@
           {
             "fieldPath": "enviadoEn",
             "columnName": "EnviadoEn",
-            "affinity": "INTEGER",
-            "notNull": false
+            "affinity": "INTEGER"
           }
         ],
         "primaryKey": {
@@ -923,10 +917,9 @@
         ]
       }
     ],
-    "views": [],
     "setupQueries": [
       "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
-      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '086fad5e6210b952f8863e174a9c09e1')"
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '9c87eb1002a1158da3006dd48920f71d')"
     ]
   }
 }

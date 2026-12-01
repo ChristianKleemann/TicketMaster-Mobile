@@ -54,6 +54,10 @@
         <activity
             android:name=".ui.tickets.ConfirmacionCompraActivity"
             android:exported="false" />
+        <activity
+            android:name=".VerificacionCadenaActivity"
+            android:exported="false"
+            android:parentActivityName=".MainActivity" />
     </application>
 
 </manifest>

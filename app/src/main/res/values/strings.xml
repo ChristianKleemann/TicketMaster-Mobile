@@ -63,4 +63,18 @@
     <string name="whatsapp_guardar_igual">Guardar de todos modos</string>
     <string name="whatsapp_desvincular">Desvincular</string>
     <string name="whatsapp_cancelar">Cancelar</string>
+
+    <!-- Verificación de la cadena de hashes de pagos -->
+    <string name="perfil_verificar_integridad">Verificar integridad de pagos</string>
+    <string name="verif_titulo">Integridad de pagos</string>
+    <string name="verif_subtitulo">Comprueba que ningún pago registrado haya sido alterado (cadena de hashes SHA-256).</string>
+    <string name="verif_boton">Verificar de nuevo</string>
+    <string name="verif_verificando">Verificando…</string>
+    <string name="verif_ok">Cadena íntegra</string>
+    <string name="verif_ok_detalle">Pagos verificados: %1$d. Ningún dato fue alterado.</string>
+    <string name="verif_roto">Alteración detectada</string>
+    <string name="verif_roto_detalle">Pago #%1$d: %2$s. Se detuvo en el primer problema encontrado.</string>
+    <string name="verif_sin_pagos">Sin pagos registrados</string>
+    <string name="verif_sin_pagos_detalle">Aún no hay pagos en la cadena.</string>
+    <string name="verif_registros_titulo">Pagos y sus hashes</string>
 </resources>

@@ -4,6 +4,7 @@ import android.content.Context;
 import android.util.Log;
 
 import com.example.ticketmaster_mobile.data.AppDatabase;
+import com.example.ticketmaster_mobile.data.CadenaPagos;
 import com.example.ticketmaster_mobile.data.DatabaseExecutor;
 import com.example.ticketmaster_mobile.data.entity.Boleto;
 import com.example.ticketmaster_mobile.data.entity.Orden;
@@ -94,7 +95,7 @@ public final class OrdenesFirestore {
             pago.nombreTitular = (String) pagoMapa.get("nombreTitular");
             pago.ultimosCuatroDigitos = (String) pagoMapa.get("ultimosCuatroDigitos");
             pago.cuentaPaypal = (String) pagoMapa.get("cuentaPaypal");
-            db.pagoDao().insertar(pago);
+            CadenaPagos.insertarYSellar(db, pago);
         });
         return true;
     }

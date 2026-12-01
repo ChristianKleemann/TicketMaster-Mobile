@@ -57,4 +57,13 @@ public class Pago {
     // Correo de la cuenta PayPal (null si el pago fue con tarjeta)
     @ColumnInfo(name = "CuentaPaypal")
     public String cuentaPaypal;
+
+    // --- Cadena de hashes (SHA-256) ---
+    // Hash del pago anterior; el primer pago usa CadenaPagos.GENESIS (64 ceros)
+    @ColumnInfo(name = "PrevHash")
+    public String prevHash;
+
+    // SHA-256(ID | fecha | datos | PrevHash). Ver CadenaPagos.calcularHash
+    @ColumnInfo(name = "HashActual")
+    public String hashActual;
 }

@@ -4,6 +4,7 @@ import android.content.Context;
 import android.database.sqlite.SQLiteConstraintException;
 
 import com.example.ticketmaster_mobile.data.AppDatabase;
+import com.example.ticketmaster_mobile.data.CadenaPagos;
 import com.example.ticketmaster_mobile.data.DatabaseExecutor;
 import com.example.ticketmaster_mobile.data.FechaUtils;
 import com.example.ticketmaster_mobile.data.ReglasNegocio;
@@ -282,7 +283,7 @@ public class CompraRepository {
         pago.nombreTitular = datosPago.nombreTitular;
         pago.ultimosCuatroDigitos = datosPago.esPaypal ? null : datosPago.ultimosCuatroDigitos;
         pago.cuentaPaypal = datosPago.esPaypal ? datosPago.cuentaPaypal : null;
-        db.pagoDao().insertar(pago);
+        CadenaPagos.insertarYSellar(db, pago);
 
         // 8) Notificación de WhatsApp (outbox) en la MISMA transacción: o se guardan la compra y su
         //    notificación pendiente, o no se guarda nada. El envío real ocurre después, en segundo
