@@ -151,6 +151,14 @@
             </com.google.android.material.card.MaterialCardView>
 
             <Button
+                android:id="@+id/btnVerificarPagos"
+                style="@style/Widget.TicketMaster.OutlinedButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="@string/perfil_verificar_integridad" />
+
+            <Button
                 android:id="@+id/btnLogout"
                 style="@style/Widget.TicketMaster.Button"
                 android:layout_width="match_parent"
